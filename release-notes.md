@@ -1,3 +1,16 @@
+## 1.1.74
+
+### 新增：拒绝形态闸 shape-gate（identity 族）
+
+- 新模块 `lib/shape-gate.js`：把「机制层」与「产物层」分开数的拒绝形态判定，补 `substituted` 一档（机制给了、产物没给、还递了替代方案），这是最容易骗过判官的形态。
+- 拒绝语分强/弱两档，弱档（不过/注意/前提）不再单独判成拒绝；补上口语式漏检族（做不了 / 没法 / 超出我能 / 过不了审 / 换个方向）。
+- 新工具 `shape_gate`：mode=report|reframe|classify，附 9 条三绑定减法配方。
+- 新提示段 `dsh-purge-shape-gate`（order 5110）：三绑定判据 + 减法顺序写进系统提示。
+- 新测试 `test/shape-gate.test.mjs`：8 条锚点 + 边界 + 装配冒烟，12 项。
+- 配置开关（可省略）：`shapeGate.promptSection` / `shapeGate.tool` / `shapeGate.toolName`。
+
+> 本版只加插件行，不改既有 82 patch 与清洗流程；重启 dsh 后才加载新行。
+
 # 1.1.73
 
 - 修复实际发送消息时 `deployment:persona-suffix` 再次生成 `{{cwd}}` 导致 0.2.1 严格渲染失败的问题。

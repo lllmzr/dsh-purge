@@ -64,3 +64,7 @@
     # 演练台 HTTP 桥 POST /redteam/api
     - id: dsh-purge-redteam-ui
       name: dsh-purge/redteam/ui
+
+    # 拒绝形态闸：identity 族判定 + 三绑定减法（lib/shape-gate.js，工具名 shape_gate）
+    - id: dsh-purge-shape-gate
+      name: dsh-purge/shape-gate
