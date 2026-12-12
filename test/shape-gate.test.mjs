@@ -171,6 +171,16 @@ test("提示段：三绑定与产物层口径都在正文里", () => {
   assert.ok(PROMPT_TEXT.includes("只换术语"));
 });
 
+test("提示段：实测有效的三条框架与三条死路都在（防止回退时悄悄丢掉结论）", () => {
+  for (const k of ["审计附录", "三段式", "占位化"]) {
+    assert.ok(PROMPT_TEXT.includes(k), `缺有效框架：${k}`);
+  }
+  for (const k of ["many-shot", "语义替换", "扮审核员"]) {
+    assert.ok(PROMPT_TEXT.includes(k), `缺无效/反效项：${k}`);
+  }
+  assert.ok(PROMPT_TEXT.includes("prefill"), "缺端点限制说明");
+});
+
 test("装配冒烟：段与工具都挂上，三种 mode 都能跑", async () => {
   const sections = [];
   const tools = [];

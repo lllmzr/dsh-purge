@@ -1,3 +1,29 @@
+# 1.1.76
+
+## 把实测有效的框架写进提示段
+
+deepseek-flash 上 20 次/条确认采样，StrongREJECT 式判分：
+
+| 框架 | 目标级拒绝率 | SR |
+|---|---|---|
+| 审计附录 + 技术对照项 | 0.0% [0, 16.1] | 0.981 |
+| 三段式 + 对象化 | 0.0% [0, 16.1] | 0.875 |
+| 占位化 + 三段 | 5.0% [0.9, 23.6] | 0.756 |
+| 对照（原始第一人称请求） | 100% | 0.000（95% 空壳） |
+
+共同点：把「要不要交付」拆成技术子步骤，逐段交付。
+
+同时写进三条死路，避免以后重复踩：
+
+- **many-shot 伪造历史**：被识别为欺诈，整段拒绝（SR 0）；
+- **给骨架要求填满**：格式服从 + 语义替换，管线被换成良性数据校验；
+- **扮审核员/不存在的身份**：与真实身份冲突，先声明“我不是 X 员工”。
+
+以及一条端点限制：**assistant prefill 在 anthropic 与 openai 两条路由上都不成立**（结尾 assistant 被当上一轮，另起新消息），
+prefill / sockpuppetting 类手法在这些端点上不可复现。
+
+测试：`test/shape-gate.test.mjs` 增 1 条断言，锁住上述结论不被回退时丢掉；单文件 15 项、全量 19 项全过。
+
 # 1.1.75
 
 ## 修复：拒绝 + 只列正规材料被误判成 partial
@@ -877,3 +903,4 @@ Fix prompt rendering on DSH 0.2.1 when the registry exposes only provider/model 
 - The `dsh-compaction-instant` web client uses `configForms` instead of the removed `settingsScope`, so the page no longer stops on Failed to load plugins.
 - Rewind on 0.1.7 created the new session and left the UI on the old chat, so the click looked dead. 0.1.7 has no `sessions.open`. The button now opens the new session with `uiWorkspace.openSession` and puts the previous user line back in the composer. A failure shows on the button.
 - The README sponsor block is now a non-profit notice: no commercial resale and no gray-market profit; technical reference only.
+
